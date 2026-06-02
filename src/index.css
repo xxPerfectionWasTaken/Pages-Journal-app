@@ -1,0 +1,298 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================== THEME VARIABLES ======================== */
+/* Theme 1: Pink & White (default) */
+:root, [data-theme="pink"] {
+  --background: 0 0% 99%;
+  --foreground: 340 20% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 340 20% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 340 20% 15%;
+  --primary: 333 75% 70%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 333 40% 96%;
+  --secondary-foreground: 333 40% 35%;
+  --muted: 340 20% 96%;
+  --muted-foreground: 340 15% 50%;
+  --accent: 333 60% 88%;
+  --accent-foreground: 333 50% 30%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 333 30% 90%;
+  --input: 333 30% 90%;
+  --ring: 333 75% 70%;
+  --radius: 0.75rem;
+  --page-bg: #FFFBFD;
+  --page-lines: #F5D0E6;
+  --page-dots: #F9B8D8;
+  --page-grid: #F0C8E0;
+  --shelf-bg: linear-gradient(135deg, #FFF0F7 0%, #FDE8F1 50%, #F9E4EE 100%);
+  --cover-gradient: linear-gradient(135deg, #F9A8C9 0%, #E879A0 100%);
+  --streak-color: #E879A0;
+  --spine-color: #E879A0;
+}
+
+/* Theme 2: Light Blue & White */
+[data-theme="blue"] {
+  --background: 210 40% 98%;
+  --foreground: 215 25% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 25% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 25% 15%;
+  --primary: 213 80% 65%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 213 40% 95%;
+  --secondary-foreground: 213 40% 30%;
+  --muted: 210 30% 96%;
+  --muted-foreground: 215 20% 50%;
+  --accent: 210 60% 88%;
+  --accent-foreground: 215 50% 28%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 210 30% 88%;
+  --input: 210 30% 88%;
+  --ring: 213 80% 65%;
+  --radius: 0.75rem;
+  --page-bg: #F8FBFF;
+  --page-lines: #C5DFFB;
+  --page-dots: #B0D4FA;
+  --page-grid: #C0D8F8;
+  --shelf-bg: linear-gradient(135deg, #EBF5FF 0%, #DBEAFE 50%, #D4EDFD 100%);
+  --cover-gradient: linear-gradient(135deg, #93C5FD 0%, #3B82F6 100%);
+  --streak-color: #3B82F6;
+  --spine-color: #3B82F6;
+}
+
+/* Theme 3: Dark Mode */
+[data-theme="dark"] {
+  --background: 240 20% 7%;
+  --foreground: 240 10% 92%;
+  --card: 240 20% 12%;
+  --card-foreground: 240 10% 92%;
+  --popover: 240 20% 12%;
+  --popover-foreground: 240 10% 92%;
+  --primary: 280 60% 68%;
+  --primary-foreground: 240 10% 8%;
+  --secondary: 240 15% 20%;
+  --secondary-foreground: 240 10% 80%;
+  --muted: 240 15% 18%;
+  --muted-foreground: 240 10% 55%;
+  --accent: 280 40% 28%;
+  --accent-foreground: 280 60% 88%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 15% 22%;
+  --input: 240 15% 22%;
+  --ring: 280 60% 68%;
+  --radius: 0.75rem;
+  --page-bg: #1E1E30;
+  --page-lines: #2D2D4A;
+  --page-dots: #35355A;
+  --page-grid: #2A2A45;
+  --shelf-bg: linear-gradient(135deg, #0F0F1A 0%, #1A1A2E 50%, #16213E 100%);
+  --cover-gradient: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%);
+  --streak-color: #A855F7;
+  --spine-color: #7C3AED;
+}
+
+/* ======================== BASE STYLES ======================== */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  canvas {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ======================== COMPONENTS ======================== */
+@layer components {
+  /* Book/Journal Styles */
+  .journal-book {
+    perspective: 1500px;
+    transform-style: preserve-3d;
+  }
+
+  .journal-cover {
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .journal-cover:hover {
+    transform: rotateY(-12deg) rotateX(3deg) scale(1.02);
+  }
+
+  .book-spine {
+    background: var(--spine-color);
+    box-shadow: inset -3px 0 6px rgba(0,0,0,0.2), inset 3px 0 6px rgba(255,255,255,0.1);
+  }
+
+  /* Page Styles */
+  .page-blank {
+    background-color: var(--page-bg);
+  }
+
+  .page-lined {
+    background-color: var(--page-bg);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      var(--page-lines) 31px,
+      var(--page-lines) 32px
+    );
+    background-size: 100% 32px;
+    background-position: 0 40px;
+  }
+
+  .page-dotgrid {
+    background-color: var(--page-bg);
+    background-image: radial-gradient(circle, var(--page-dots) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .page-graph {
+    background-color: var(--page-bg);
+    background-image:
+      linear-gradient(var(--page-grid) 1px, transparent 1px),
+      linear-gradient(to right, var(--page-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .page-parchment {
+    background-color: #F5E6CC;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    border-color: #D4B896 !important;
+  }
+
+  /* Toolbar */
+  .toolbar-panel {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Sticker */
+  .sticker-item {
+    cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sticker-item:hover {
+    transform: scale(1.15) rotate(3deg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .sticker-item:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+  }
+
+  /* Washi tape */
+  .washi-tape {
+    opacity: 0.8;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.3) 8px,
+      rgba(255,255,255,0.3) 16px
+    );
+  }
+
+  /* Bookmark ribbon */
+  .bookmark-ribbon {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .bookmark-ribbon:hover {
+    transform: translateY(4px);
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* Streak badge */
+  .streak-fire {
+    filter: drop-shadow(0 0 6px var(--streak-color));
+  }
+
+  /* Tutorial overlay */
+  .tutorial-spotlight {
+    box-shadow: 0 0 0 9999px rgba(0,0,0,0.65);
+    border-radius: 12px;
+    transition: all 0.4s ease;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+/* ======================== UTILITIES ======================== */
+@layer utilities {
+  .font-handwriting {
+    font-family: "Caveat", cursive;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
